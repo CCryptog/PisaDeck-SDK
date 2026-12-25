@@ -1,0 +1,9 @@
+{
+  "id": "pisa.starter",
+  "name": "多张提示 · 开发模板",
+  "version": "1.0.0",
+  "author": "pisa",
+  "contractVersion": 1,
+  "assembly": "PisaStarter.dll",
+  "entryType": "PisaStarter.Starter"
+}
