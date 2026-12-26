@@ -6,7 +6,7 @@
 
 安装 .NET 10 SDK。下载并解压 SDK，在包含 PisaStarter.csproj 的目录运行 `dotnet build -c Release`。也可在本仓库根目录运行 `dotnet build Starter -c Release`。模板给我方牌库中至少剩余两张的牌加上「多张」标记。
 
-打开客户端「开发者模式」，选择项目的 `bin/Release/net10.0` 文件夹。确认信任后在独立宿主测试抽牌、回手再打、奥秘揭示或空牌表。进行断点调试时可用 IDE 启动 PisaDeck.exe，传入 `--plugin-debug "插件目录的绝对路径" 0`，场景编号从 0 到 3。调试不会写入正式战绩。
+打开客户端「开发者模式」，选择项目的 `bin/Release/net10.0` 文件夹。确认信任后在独立宿主测试抽牌、回手再打、奥秘揭示或空牌表。进行断点调试时可用 IDE 启动 PisaDeck.exe，传入 `--plugin-debug "插件目录的绝对路径" 0`，场景编号从 0 到 4。调试不会写入正式战绩。
 
 ## 契约 v1
 
@@ -24,7 +24,7 @@ Mark 按区域和编号匹配牌行，标签建议不超过三个汉字。插件
 
 ## 对局统计插件（契约 v2）
 
-自客户端 v0.2.5 起，插件可实现 `IMatchPlugin`，清单中设置 `contractVersion` 为 2。生命周期沿用 v1，更新时调用 `OnMatch(rows, stats)`。旧插件仍按 v1 加载。
+在重新编号后的客户端 v0.1.0 中，插件可实现 `IMatchPlugin`，清单中设置 `contractVersion` 为 2。生命周期沿用 v1，更新时调用 `OnMatch(rows, stats)`。旧插件仍按 v1 加载。
 
 - `stats.Drawn` 和 `stats.Played` 分别为双方本局累计抽牌、出牌次数，来自游戏的玩家计数器。换牌进入手牌不会增加抽牌次数。
 - `stats.Destroyed` 汇总双方随从死亡数和已识别的武器、地标损毁数。日志缺失时可能偏低。

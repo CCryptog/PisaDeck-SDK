@@ -56,4 +56,4 @@ jobs:
         run: |
           $files = @(Get-ChildItem dist/*.zip -File | ForEach-Object { $_.FullName })
           if ($files.Count -eq 0) { throw 'No release packages' }
-          gh release create $env:TAG @files --repo $env:GITHUB_REPOSITORY --verify-tag --title "PisaDeck SDK $env:TAG" --notes "插件契约 v1、独立 C# 模板和开发指南。"
+          gh release create $env:TAG @files --repo $env:GITHUB_REPOSITORY --verify-tag --title "PisaDeck SDK $env:TAG" --notes "支持契约 v1 和 v2，新增对局统计与浮窗提示。包含独立 C# 模板和开发指南。"
